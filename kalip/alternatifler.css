@@ -20,6 +20,7 @@
 .q5-c-aile{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:24px;margin-block-end:24px}
 .q5-c-aile-bas{margin-block-end:18px}
 .q5-c-aile-bas h2{display:flex;align-items:center;gap:12px;margin:0 0 8px;font-family:var(--font-vurgu);font-weight:800;font-size:22px;color:var(--slate)}
+.q5-c-secilen{display:inline-block;margin:0 0 10px;padding:5px 10px;border-radius:6px;background:var(--acc);color:var(--on-acc);font-size:13.5px;font-weight:500}
 .q5-c-harf{display:inline-grid;place-items:center;inline-size:34px;block-size:34px;border-radius:8px;background:var(--acc);color:var(--on-acc);font-size:18px}
 .q5-c-fark{margin:0 0 8px;font-size:15px;line-height:1.5;color:var(--ink)}
 .q5-c-fark b{color:var(--acc);font-weight:500}
@@ -86,9 +87,21 @@
 .q5-c-kim span{font-family:var(--font);font-weight:500;font-size:calc(var(--u)*32);line-height:1.25}
 
 /* =========================================================
-   1 · GECE ÖRTÜSÜ — nötr koyu örtü, beyaz yazı, logo sağ altta
+   1 · GECE ÖRTÜSÜ — SEÇİLEN (Yasin Bey ve Beyar, 14.12.2026)
+   nötr koyu örtü, beyaz yazı; yazı bloğu alt kenar payına (Instagram 72 px, X 64 px) oturur.
+   Logo sol üstte, beyaz yazı logosu, gölge ve plaka yok; tek dosyadan: logo-yazi.svg.
+   Logo Instagram'da soldan 72 px, üstten 150 px: üstten 72 px olsaydı profil ızgarası kırpması (y 135–1215) logoyu bütünüyle keserdi.
+   Üstte nötr siyah geçiş (::before): logonun alt kenarına kadar en az %55 siyah, sonra yumuşakça şeffaf; beyaz logo bembeyaz fotoğrafta bile ≥ 4,5:1.
    örtü yazının kendi zemini: en az %64 siyah (bembeyaz fotoğrafta bile ≥ 4,5:1)
    ========================================================= */
+.q5-c-f1{--q5-c-alt-bos:calc(var(--u)*72);--q5-c-logo-ust:calc(var(--u)*150)}
+.q5-c-f1.q5-c-x{--q5-c-alt-bos:calc(var(--u)*64);--q5-c-logo-ust:calc(var(--u)*64)}
+.q5-c-f1::before{content:"";position:absolute;z-index:1;inset-inline:0;inset-block-start:0;block-size:calc(var(--u)*500);pointer-events:none;
+  background:linear-gradient(rgba(0,0,0,.66) 0%,rgba(0,0,0,.55) 46%,rgba(0,0,0,.36) 62%,rgba(0,0,0,.17) 78%,rgba(0,0,0,.05) 91%,rgba(0,0,0,0) 100%)}
+.q5-c-f1.q5-c-x::before{block-size:calc(var(--u)*320)}
+.q5-c-f1 > .q5-c-logo{position:absolute;z-index:3;inset-inline-start:var(--q5-c-kenar);inset-block-start:var(--q5-c-logo-ust);inline-size:calc(var(--u)*320);block-size:calc(var(--u)*57);background-image:url("logo-yazi.svg");background-position:0 50%}
+.q5-c-f1.q5-c-x > .q5-c-logo{inline-size:calc(var(--u)*280);block-size:calc(var(--u)*50)}
+.q5-c-f1 .q5-c-alt{min-block-size:0}
 .q5-c-f1 .q5-c-metin{background:rgba(0,0,0,.66)}
 .q5-c-f1 .q5-c-metin::before{content:"";position:absolute;inset-inline:0;inset-block-end:100%;block-size:calc(var(--u)*340);background:linear-gradient(to top,rgba(0,0,0,.66),rgba(0,0,0,.40) 45%,transparent)}
 .q5-c-f1 .q5-c-kat::before{content:"";inline-size:calc(var(--u)*22);block-size:calc(var(--u)*22);background:var(--q5-c-renk)}
