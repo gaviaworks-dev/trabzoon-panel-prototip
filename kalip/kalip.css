@@ -8,18 +8,16 @@
    kalıplarda başka bir yer değişmez. Logo alanı 3:1 kutudur, logo alana soldan sığdırılır (contain).
 
    Renk: kategori rengi temadan (--kat-*, --acc, --danger) gelir; kart --q5-k-renk değişkenini taşır.
-   Yazı: Gilroy (panel/assets/font). Sınıflar q5-k- önekli.
+   Yazı: çekirdek yazi.css (kart.html bağlar) → var(--font-vurgu): 500 Gilroy Medium, 800 Gilroy ExtraBold (panelle aynı dosyalar).
+   Renk sabiti yok: lacivert var(--slate), bordo var(--acc), gri var(--slate-2); krem zemin --q5-k-krem. Sınıflar q5-k- önekli.
    Ölçüler: ig 1080×1350 · kare 1080×1080 · x 1200×675 · fb 1200×630 · hikaye 1080×1920.
    ===================================================================== */
-@font-face{font-family:"Gilroy";font-weight:800;src:url("../assets/font/Gilroy-ExtraBold.otf") format("opentype")}
-@font-face{font-family:"Gilroy";font-weight:500;src:url("../assets/font/Gilroy-Medium.ttf") format("truetype")}
-@font-face{font-family:"Gilroy";font-weight:300;src:url("../assets/font/Gilroy-Light.otf") format("opentype")}
 
 html,body.q5-k-sayfa{margin:0;block-size:100%;overflow:hidden;background:transparent}
 
 .q5-k-kart{position:absolute;inset-inline-start:50%;inset-block-start:50%;transform:translate(-50%,-50%);transform-origin:50% 50%;overflow:hidden;
-  font-family:"Gilroy","Helvetica Neue",Arial,sans-serif;color:#fff;background:#14283A;
-  --q5-k-renk:#7A1030;--q5-k-koyu:color-mix(in srgb,var(--q5-k-renk) 58%,#000);--q5-k-acik:color-mix(in srgb,var(--q5-k-renk) 42%,#fff);--q5-k-ust:210}
+  font-family:var(--font-vurgu);color:#fff;background:var(--slate,#14283A);
+  --q5-k-renk:var(--acc,#7A1030);--q5-k-koyu:color-mix(in srgb,var(--q5-k-renk) 58%,#000);--q5-k-acik:color-mix(in srgb,var(--q5-k-renk) 42%,#fff);--q5-k-ust:210;--q5-k-krem:#F7F1EA}
 .q5-k-kart *{box-sizing:border-box}
 
 /* ---------- ortak parçalar ---------- */
@@ -125,7 +123,7 @@ html,body.q5-k-sayfa{margin:0;block-size:100%;overflow:hidden;background:transpa
 .q5-k-takvim{position:absolute;inset-inline-start:76px;inset-block-start:-150px;inline-size:230px;padding:26px 0 24px;display:flex;flex-direction:column;align-items:center;border-radius:22px;background:#fff;color:var(--q5-k-renk);box-shadow:0 22px 50px rgba(0,0,0,.32);text-align:center}
 .q5-k-takvim b{font-weight:800;font-size:128px;line-height:1}
 .q5-k-takvim span{font-weight:800;font-size:38px;letter-spacing:.08em;text-transform:uppercase}
-.q5-k-takvim small{margin-block-start:6px;font-weight:500;font-size:30px;color:#44525F}
+.q5-k-takvim small{margin-block-start:6px;font-weight:500;font-size:30px;color:var(--slate-2,#44525F)}
 .q5-k-t-etkinlik .q5-k-govde{inset-inline:76px 76px;inset-block-end:76px}
 .q5-k-t-etkinlik .q5-k-baslik{font-size:94px}
 .q5-k-t-etkinlik .q5-k-cizgi{margin-block-end:26px}
@@ -157,24 +155,24 @@ html,body.q5-k-sayfa{margin:0;block-size:100%;overflow:hidden;background:transpa
 .q5-k-y-yatay .q5-k-not{margin-block-start:8px;font-size:21px}
 
 /* ---------- alıntı / köşe yazısı: açık zemin, büyük tırnak ---------- */
-.q5-k-t-alinti{color:#14283A;background:#F7F1EA}
-.q5-k-t-alinti .q5-k-zemin{position:absolute;inset:0;background:linear-gradient(to right,var(--q5-k-renk) 0 18px,transparent 18px),radial-gradient(circle at 100% 0,color-mix(in srgb,var(--q5-k-renk) 9%,transparent) 0 380px,transparent 381px),#F7F1EA}
+.q5-k-t-alinti{color:var(--slate,#14283A);background:var(--q5-k-krem)}
+.q5-k-t-alinti .q5-k-zemin{position:absolute;inset:0;background:linear-gradient(to right,var(--q5-k-renk) 0 18px,transparent 18px),radial-gradient(circle at 100% 0,color-mix(in srgb,var(--q5-k-renk) 9%,transparent) 0 380px,transparent 381px),var(--q5-k-krem)}
 .q5-k-etiket{position:absolute;z-index:2;inset-inline-end:76px;inset-block-start:78px;padding:12px 28px;border-radius:999px;background:var(--q5-k-renk);color:#fff;font-weight:800;font-size:30px;letter-spacing:.12em;text-transform:uppercase}
 .q5-k-t-alinti .q5-k-govde{inset-inline:96px 96px;inset-block:236px auto}
 .q5-k-tirnak{block-size:176px;margin-block-end:6px;font-weight:800;font-size:300px;line-height:.82;color:var(--q5-k-renk)}
-.q5-k-soz{font-size:84px;line-height:1.1em;color:#14283A}
+.q5-k-soz{font-size:84px;line-height:1.1em;color:var(--slate,#14283A)}
 .q5-k-t-alinti .q5-k-vurgu{color:var(--q5-k-renk);text-decoration:none}
 .q5-k-t-alinti .q5-k-cizgi{margin-block:46px 26px;background:var(--q5-k-renk)}
 .q5-k-kim{max-inline-size:600px}
 .q5-k-kim b{display:block;font-weight:800;font-size:40px}
-.q5-k-kim span{display:block;margin-block-start:6px;font-weight:500;font-size:32px;color:#44525F}
+.q5-k-kim span{display:block;margin-block-start:6px;font-weight:500;font-size:32px;color:var(--slate-2,#44525F)}
 .q5-k-yuvarlak{position:absolute;z-index:2;inset-inline-end:80px;inset-block-end:80px;inline-size:240px;block-size:240px;border:10px solid #fff;border-radius:50%;background-size:cover;box-shadow:0 18px 40px rgba(20,40,58,.22)}
 .q5-k-y-kare.q5-k-t-alinti .q5-k-govde{inset-block-start:212px}
 .q5-k-y-kare .q5-k-tirnak{block-size:140px;font-size:240px}
 .q5-k-y-kare .q5-k-soz{font-size:74px}
 .q5-k-y-kare .q5-k-yuvarlak{inline-size:190px;block-size:190px}
 .q5-k-y-kare.q5-k-t-alinti .q5-k-cizgi{margin-block:34px 20px}
-.q5-k-y-yatay.q5-k-t-alinti .q5-k-zemin{background:linear-gradient(to right,var(--q5-k-renk) 0 12px,transparent 12px),radial-gradient(circle at 100% 0,color-mix(in srgb,var(--q5-k-renk) 9%,transparent) 0 260px,transparent 261px),#F7F1EA}
+.q5-k-y-yatay.q5-k-t-alinti .q5-k-zemin{background:linear-gradient(to right,var(--q5-k-renk) 0 12px,transparent 12px),radial-gradient(circle at 100% 0,color-mix(in srgb,var(--q5-k-renk) 9%,transparent) 0 260px,transparent 261px),var(--q5-k-krem)}
 .q5-k-y-yatay .q5-k-etiket{inset-inline-end:52px;inset-block-start:46px;padding:8px 18px;font-size:20px}
 .q5-k-y-yatay.q5-k-t-alinti .q5-k-govde{inset-inline:80px 380px;inline-size:auto;inset-block:128px auto}
 .q5-k-y-yatay .q5-k-tirnak{block-size:96px;margin-block-end:0;font-size:170px}

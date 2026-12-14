@@ -3727,6 +3727,32 @@
      ]
     },
     {
+     "id": "video-havuzu",
+     "baslik": "Video Havuzu",
+     "ikon": "fa-film",
+     "dosya": "moduller/sosyal-medya/video-havuzu.html",
+     "hazir": true,
+     "menude": true,
+     "roller": [
+      "super",
+      "gyy",
+      "sosyal"
+     ]
+    },
+    {
+     "id": "rehber",
+     "baslik": "Sosyal Rehber",
+     "ikon": "fa-compass",
+     "dosya": "moduller/sosyal-medya/rehber.html",
+     "hazir": true,
+     "menude": true,
+     "roller": [
+      "super",
+      "gyy",
+      "sosyal"
+     ]
+    },
+    {
      "id": "kaliplar",
      "baslik": "Paylaşım Kalıpları",
      "ikon": "fa-object-group",
@@ -3746,7 +3772,7 @@
      "ikon": "fa-images",
      "dosya": "moduller/sosyal-medya/kalip-gorselleri.html",
      "hazir": true,
-     "menude": false,
+     "menude": true,
      "roller": [
       "super",
       "gyy",

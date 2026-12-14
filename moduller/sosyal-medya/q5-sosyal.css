@@ -1,0 +1,10 @@
+/* q5-sosyal.css — Sosyal medya sayfalarının çekirdekte karşılığı olmayan tek kuralı.
+   Çekirdek kb-bant tek eylem düğmesine göre kurulu (sarmaz); Hesaplar'daki bağlantı hatası kutusunda iki düğme
+   (Yeniden Bağla + Kapat) ve uzun platform hata kodu var. Dar ekranda yazı tam satır olur, düğmeler altına iner. */
+@media (max-width:560px){
+  .kb-bant.q5-bant-sar{flex-wrap:wrap;align-items:flex-start;row-gap:var(--b-2, 8px)}
+  .kb-bant.q5-bant-sar>span{flex:1 1 calc(100% - 28px);min-inline-size:0}
+  .kb-bant.q5-bant-sar>.kb-bant-eylem{margin-inline-start:0}
+  .kb-bant.q5-bant-sar>.kb-bant-eylem:first-of-type{margin-inline-start:28px}
+  .kb-bant.q5-bant-sar code{overflow-wrap:anywhere}
+}

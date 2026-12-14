@@ -48,6 +48,11 @@ window.TZK = {
     'uzungol': { tip: 'haber', baslik: 'Uzungöl yolunda kar yağışı: sürücülere zincir uyarısı', vurgu: 'zincir uyarısı', kat: 'ilce', ilce: 'Çaykara',
       tarih: '12 Aralık 2026', saat: '11.05', gorsel: 'p183', odak: '50% 55%',
       alinti: { soz: 'Uzungöl yolu açık; kar lastiği ve zincir olmadan yola çıkılmamalı.', vurgu: 'zincir', kim: 'Çaykara Kaymakamlığı', unvan: 'Yol durumu duyurusu' } },
+    'su-kesintisi': { tip: 'haber', baslik: 'Akçaabat\'ta planlı su kesintisi: 11 mahallede 6 saat', vurgu: '6 saat', kat: 'ilce', ilce: 'Akçaabat',
+      tarih: '14 Aralık 2026', saat: '09.15', gorselsiz: true, /* haberde görsel yok: kart Kalıp Görselleri › Haber · İlçeler havuzunun varsayılanıyla çizilir */
+      gorsel: 'p183', odak: '50% 55%' },
+    'zigana': { tip: 'haber', baslik: 'Zigana\'da kar kalınlığı 40 cm\'ye ulaştı', vurgu: '40 cm', kat: 'ilce', ilce: 'Maçka',
+      tarih: '14 Aralık 2026', saat: '12.40', gorsel: 'p178', odak: '50% 50%' },
     'findik': { tip: 'haber', baslik: 'Fındık üreticisine destek başvuruları için yeni takvim', vurgu: 'yeni takvim', kat: 'ekonomi', ilce: 'İl geneli',
       tarih: '11 Aralık 2026', saat: '16.20', gorsel: 'p163', odak: '50% 50%' },
     'liman': { tip: 'haber', baslik: 'Trabzon Limanı\'nda kasım ihracatı 18 bin tona çıktı', vurgu: '18 bin tona', kat: 'ekonomi', ilce: 'Ortahisar',

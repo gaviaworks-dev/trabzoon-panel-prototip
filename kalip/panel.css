@@ -10,9 +10,10 @@
 .q5-kalip-cerceve>a{position:absolute;inset:0;z-index:1;border-radius:inherit}
 .q5-kalip-cerceve>a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 
-/* galeri: bir türün ölçüleri aynı yükseklikte yan yana; dar ekranda alt alta */
-.q5-kalip-sira{display:flex;flex-wrap:wrap;align-items:flex-start;gap:18px;min-inline-size:0}
-.q5-kalip-kare{--q5-yuk:250px;flex:0 1 auto;inline-size:calc(var(--q5-yuk) * var(--q5-en-boy,.8));max-inline-size:100%;min-inline-size:0;margin:0;display:flex;flex-direction:column;gap:8px}
+/* galeri (Dada .ks-satir): bir türün ölçüleri tek satırda; genişlik oranla (flex: en/boy), yükseklikler eşit.
+   Tek ölçü kalınca (süzgeç ya da hikâye) kart 420 px yüksekliği aşmaz. 900 px altında sabit yükseklikte sarılır. */
+.q5-kalip-sira{display:flex;flex-wrap:nowrap;align-items:flex-start;gap:16px;min-inline-size:0;max-inline-size:1400px}
+.q5-kalip-kare{flex:var(--q5-en-boy,.8) 1 0;min-inline-size:0;max-inline-size:calc(420px * var(--q5-en-boy,.8));margin:0;display:flex;flex-direction:column;gap:8px}
 .q5-kalip-kare[hidden]{display:none}
 .q5-kalip-kare figcaption{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:var(--fs-12);color:var(--muted)}
 .q5-kalip-kare figcaption b{color:var(--slate);font-weight:var(--fw-kalin)}
@@ -35,16 +36,70 @@
 /* sosyal sekme ve Gönderi Oluştur önizlemesi: kalıp çerçevesi önizleme görselinin yerini alır (kalip/sekme.js) */
 .q5-kalip-onizle{position:absolute;inset:0;inline-size:100%;block-size:100%;border:0;pointer-events:none;background:transparent}
 
-@media(max-width:560px){
-  .q5-kalip-olcu{padding:10px 16px}
-  /* bu ekranın araç satırı liste süzgeci değil, görünüm seçimi: dar ekranda iki seçim alt alta sarılır */
-  .q5-kalip-arac{overflow:visible;block-size:auto;flex-wrap:wrap}
+@media(max-width:900px){
+  .q5-kalip-sira{flex-wrap:wrap;gap:12px}
+  .q5-kalip-kare{--q5-yuk:220px;flex:0 1 auto;inline-size:calc(var(--q5-yuk) * var(--q5-en-boy,.8));max-inline-size:100%}
+}
+/* araç satırı: çekirdek .filter-bar.kb-arac 640 px altında height:60px verir (bilesen.css); bu satır görünüm seçimi, sarılır */
+@media(max-width:640px){
+  .filter-bar.kb-arac.q5-kalip-arac{height:auto;padding-block:10px;flex-wrap:wrap;overflow:visible}
   .q5-kalip-arac .kb-arac-sag{justify-content:flex-start;flex-wrap:wrap;block-size:auto;min-inline-size:0}
   .q5-kalip-arac .kb-secim{max-inline-size:100%}
+}
+@media(max-width:560px){
+  .q5-kalip-olcu{padding:10px 16px}
   .q5-kalip-kare{--q5-yuk:200px}
-  .q5-kalip-sira{gap:12px}
+  /* kart başlığının yanındaki açıklama dar ekranda kendi satırına iner */
+  .q5-kalip-bas{flex-wrap:wrap;gap:4px 12px}
+  .q5-kalip-bas .fhint{flex-basis:100%}
+  .q5-kalip-guv-acik{margin:10px 16px 0}
+  .q5-kalip-secim{min-inline-size:150px}
 }
 
 /* Haber düzenleme › Sosyal Medya sekmesi: rolün salt okunur olduğu alan (kalip/sekme.js; Analist) */
 .q5-sosyal-alan{border:0;margin:0;padding:0;min-inline-size:0}
 .q5-salt .kb-platformlar,.q5-salt .form-grid{opacity:.72}
+
+/* Paylaşım Kalıpları › Güvenli Alan (Dada kalıp sunumu "Güvenli Alan" anahtarı): mecra arayüzünün ya da kırpmanın örttüğü bölge taralı,
+   kenar payı (kısa kenarın %3'ü) kesik çizgi. Bölgeler kalıbın piksel ölçüsüne göre yüzde: hikâye 250/1920 = %13.02, ig 34/1080 = %3.13, kare 135/1080 = %12.5 */
+.q5-kalip-olcu{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px}
+.q5-kalip-olcu .chips{flex:1 1 auto;min-inline-size:0}
+.q5-kalip-guv-anahtar{display:inline-flex;align-items:center;gap:10px;min-block-size:44px;font-size:var(--fs-13-5);font-weight:var(--fw-kalin);color:var(--slate);cursor:pointer;white-space:nowrap}
+.q5-kalip-guv-acik{margin:12px 22px 0}
+.q5-kalip-guv{display:none;position:absolute;inset:0;z-index:1;pointer-events:none}
+[data-q5-guvenli-goster] .q5-kalip-guv{display:block}
+.q5-kalip-guv>span{position:absolute;background:repeating-linear-gradient(135deg,rgba(var(--golge-rgb),.55) 0 6px,rgba(var(--golge-rgb),.28) 6px 12px);outline:1px solid rgba(255,255,255,.7)}
+.q5-kalip-guv>.q5-kalip-guv-pay{inset:3%;background:none;outline:0;border:1.5px dashed rgba(255,255,255,.95);box-shadow:0 0 0 1px rgba(var(--golge-rgb),.35)}
+/* kenar payı her ölçüde kısa kenarın %3'ü (px): ig 32/1350 · 32/1080, x 20/675 · 20/1200, fb 19/630 · 19/1200, hikâye 32/1920 · 32/1080 */
+.q5-kalip-kare[data-olcu="ig"] .q5-kalip-guv-pay{inset:2.4% 3%}
+.q5-kalip-kare[data-olcu="x"] .q5-kalip-guv-pay{inset:3% 1.69%}
+.q5-kalip-kare[data-olcu="fb"] .q5-kalip-guv-pay{inset:3% 1.58%}
+.q5-kalip-kare[data-olcu="hikaye"] .q5-kalip-guv-pay{inset:1.69% 3%}
+.q5-kalip-guv-ust-250{inset-block-start:0;inset-inline:0;block-size:13.02%}
+.q5-kalip-guv-alt-250{inset-block-end:0;inset-inline:0;block-size:13.02%}
+.q5-kalip-guv>.q5-kalip-guv-yan-ig,.q5-kalip-guv>.q5-kalip-guv-yan-kare{inset:0;outline:0;--q5-yan:3.15%;
+  background:linear-gradient(to right,rgba(var(--golge-rgb),.55) 0 var(--q5-yan),transparent var(--q5-yan) calc(100% - var(--q5-yan)),rgba(var(--golge-rgb),.55) calc(100% - var(--q5-yan)))}
+.q5-kalip-guv>.q5-kalip-guv-yan-kare{--q5-yan:12.5%}
+.q5-kalip-guv-x-alan{inset-inline-start:2%;inset-block-end:4%;inline-size:22%;block-size:9%;border-radius:4px}
+
+/* Okunurluk Ölçümü tablosu */
+.q5-kalip-kalan{display:block;margin-block-start:4px;min-inline-size:190px;max-inline-size:260px;white-space:normal}
+#ksOlcum tr[hidden]{display:none}
+
+/* Kategoriye Göre Varsayılan Kalıp: tablodaki seçim form alanı görünümünde (çekirdek .sc-field .kb-secim: kâğıt zemin, 13.5px, h44) */
+.q5-kalip-secim{min-inline-size:200px;max-inline-size:280px}
+.q5-kalip-varsayilan>.kb-kaydet{margin-block-start:12px}
+
+/* Kalıp Görselleri: bekleyen gönderide seçili görsel */
+.q5-kalip-bekleyen{color:var(--warn);font-weight:var(--fw-kalin)}
+
+/* X önizlemesi: kalıplı görselde alan adı etiketi kalıbın başlığını örtmesin. Gerçek X'te bağlantı kartı alan adını
+   kartın altında "trabzoon.com adresinden" diye de gösterir; kalıplı görselde etiket görselin altına iner. */
+.ksp-x-kart:has(.ksp-gorsel[data-kalip]) .ksp-alan{position:static;display:block;padding:6px 12px 8px;border-radius:0;background:none;color:#536471;font-size:var(--fs-12)}
+
+/* A: gonderi */
+/* Gönderi Oluştur › Gönderim Durumu: platform kartındaki kalıp görseli küçük resmi (Dada "Görsel" satırı; çerçeve .q5-kalip-cerceve) */
+.kb-entegre dd[data-gn-kalip]{display:flex;flex-direction:column;align-items:flex-end;gap:6px;white-space:normal;min-inline-size:0}
+.q5-gn-kalip-kucuk{--q5-oran:16/9;inline-size:85px;flex:none;box-shadow:none;border:1px solid var(--line)}
+.q5-gn-kalip-kucuk.q5-dikey{--q5-oran:4/5;inline-size:58px}
+/* /A: gonderi */

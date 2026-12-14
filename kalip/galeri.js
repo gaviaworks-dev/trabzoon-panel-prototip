@@ -3,6 +3,8 @@
    - [data-q5-tur-sec] kb-secim: .q5-kalip-tur[data-tur] süzgeci
    - [data-q5-ornek-sec] kb-secim: çerçevelerin örneğini değiştirir (h= parametresi; "" = türün kendi örneği)
    - [data-q5-havuz-kalip] / [data-q5-havuz-alt] kb-secim: .q5-kalip-havuz[data-kalip][data-alt] görünürlüğü
+   - [data-q5-guvenli] anahtarı: .pnl-main[data-q5-guvenli-goster] → çerçevelerde güvenli alan kaplaması (?guvenli=1 ile açık gelir)
+   - Okunurluk Ölçümü (#ksOlcum): satırlar ölçü ve kalıp süzgecine uyar; ?olcum=yok → "Ölçüm henüz yok" boş durumu
    Yazılımda süzgeç ve seçimler sunucu sorgusudur; burada yalnız gösterim. */
 (function(){
   'use strict';
@@ -12,6 +14,20 @@
     gizle('.q5-kalip-kare[data-olcu]', function(f){ return !olcu || f.dataset.olcu === olcu; });
     gizle('.q5-kalip-tur[data-tur]', function(k){ return (!tur || k.dataset.tur === tur) && !!k.querySelector('.q5-kalip-kare:not([hidden])'); });
     var bos = document.querySelector('[data-q5-galeri-bos]'); if(bos) bos.hidden = !!document.querySelector('.q5-kalip-tur:not([hidden])');
+    gizle('#ksOlcum tbody tr[data-tur]', function(t){ return (!olcu || t.dataset.olcu === olcu) && (!tur || t.dataset.tur === tur); });
+  }
+  var q = new URLSearchParams(location.search);
+  /* güvenli alan anahtarı */
+  function guvenli(acik){
+    var m = document.querySelector('.pnl-main'); if(m) m.toggleAttribute('data-q5-guvenli-goster', acik);
+    var a = document.querySelector('[data-q5-guvenli-acik]'); if(a) a.hidden = !acik;
+  }
+  var gv = document.querySelector('input[data-q5-guvenli]');
+  if(gv){ gv.checked = q.get('guvenli') === '1'; guvenli(gv.checked); gv.addEventListener('change', function(){ guvenli(gv.checked); }); }
+  /* ölçüm yoksa boş durum (yazılımda ölçüm dosyası yoksa) */
+  if(q.get('olcum') === 'yok'){
+    var ob = document.querySelector('[data-q5-olcum-bos]'), og = document.querySelector('[data-q5-olcum-govde]'), oz = document.querySelector('[data-q5-olcum-ozet]');
+    if(ob) ob.hidden = false; if(og) og.hidden = true; if(oz) oz.hidden = true;
   }
   document.addEventListener('click', function(e){
     var c = e.target.closest && e.target.closest('[data-q5-olcu-sec] .chip'); if(!c) return;

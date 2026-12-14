@@ -1851,6 +1851,30 @@ window.PANEL = {
     "sosyal"
    ]
   },
+  "sosyal-medya.video-havuzu": {
+   "baslik": "Video Havuzu",
+   "ikon": "fa-film",
+   "modul_ad": "Sosyal Medya Merkezi",
+   "hazir": true,
+   "acik": true,
+   "roller": [
+    "super",
+    "gyy",
+    "sosyal"
+   ]
+  },
+  "sosyal-medya.rehber": {
+   "baslik": "Sosyal Rehber",
+   "ikon": "fa-compass",
+   "modul_ad": "Sosyal Medya Merkezi",
+   "hazir": true,
+   "acik": true,
+   "roller": [
+    "super",
+    "gyy",
+    "sosyal"
+   ]
+  },
   "sosyal-medya.kaliplar": {
    "baslik": "Paylaşım Kalıpları",
    "ikon": "fa-object-group",
