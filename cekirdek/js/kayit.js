@@ -759,9 +759,9 @@ window.PANEL = {
    ]
   },
   "ai-havuz.havuz": {
-   "baslik": "Kaynak Havuzu",
-   "ikon": "fa-rss",
-   "modul_ad": "Kaynak Havuzu",
+   "baslik": "Haber Havuzu",
+   "ikon": "fa-robot",
+   "modul_ad": "AI Haber Havuzu",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -769,13 +769,14 @@ window.PANEL = {
     "gyy",
     "editor",
     "kat-ed",
+    "sosyal",
     "analist"
    ]
   },
   "ai-havuz.havuz-duzenle": {
-   "baslik": "Taslak Düzenle",
-   "ikon": "fa-rss",
-   "modul_ad": "Kaynak Havuzu",
+   "baslik": "AI Haber Düzenle",
+   "ikon": "fa-robot",
+   "modul_ad": "AI Haber Havuzu",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -783,13 +784,47 @@ window.PANEL = {
     "gyy",
     "editor",
     "kat-ed",
+    "sosyal",
     "analist"
    ]
   },
+  "ai-havuz.kaynaklar": {
+   "baslik": "Kaynaklar",
+   "ikon": "fa-rss",
+   "modul_ad": "AI Haber Havuzu",
+   "hazir": true,
+   "acik": true,
+   "roller": [
+    "super",
+    "gyy"
+   ]
+  },
   "ai-havuz.motor": {
-   "baslik": "Çeviri ve Yapay Zekâ Motoru",
+   "baslik": "Kaynak Motoru",
    "ikon": "fa-gears",
-   "modul_ad": "Kaynak Havuzu",
+   "modul_ad": "AI Haber Havuzu",
+   "hazir": true,
+   "acik": true,
+   "roller": [
+    "super",
+    "gyy"
+   ]
+  },
+  "ai-havuz.cron": {
+   "baslik": "Cron ve Hat Sağlığı",
+   "ikon": "fa-heart-pulse",
+   "modul_ad": "AI Haber Havuzu",
+   "hazir": true,
+   "acik": true,
+   "roller": [
+    "super",
+    "gyy"
+   ]
+  },
+  "ai-havuz.ayarlar": {
+   "baslik": "Otomatik Yayın ve Onay Ayarları",
+   "ikon": "fa-sliders",
+   "modul_ad": "AI Haber Havuzu",
    "hazir": true,
    "acik": true,
    "roller": [
@@ -1807,6 +1842,31 @@ window.PANEL = {
   "sosyal-medya.hesaplar": {
    "baslik": "Hesaplar",
    "ikon": "fa-share-nodes",
+   "modul_ad": "Sosyal Medya Merkezi",
+   "hazir": true,
+   "acik": true,
+   "roller": [
+    "super",
+    "gyy",
+    "sosyal"
+   ]
+  },
+  "sosyal-medya.kaliplar": {
+   "baslik": "Paylaşım Kalıpları",
+   "ikon": "fa-object-group",
+   "modul_ad": "Sosyal Medya Merkezi",
+   "hazir": true,
+   "acik": true,
+   "roller": [
+    "super",
+    "gyy",
+    "sosyal",
+    "analist"
+   ]
+  },
+  "sosyal-medya.kalip-gorselleri": {
+   "baslik": "Kalıp Görselleri",
+   "ikon": "fa-images",
    "modul_ad": "Sosyal Medya Merkezi",
    "hazir": true,
    "acik": true,
@@ -4315,6 +4375,38 @@ window.PANEL = {
   }
  ],
  "zorunlu": {
+  "ai-havuz.kaynak": {
+   "taslak": [
+    "ad"
+   ],
+   "yayin": [
+    "ad",
+    "adres",
+    "grup"
+   ],
+   "sistem": [
+    "tip"
+   ]
+  },
+  "ai-havuz.grup": {
+   "taslak": [
+    "ad"
+   ],
+   "yayin": [
+    "ad",
+    "siklik"
+   ],
+   "sistem": [
+    "kanallar"
+   ]
+  },
+  "ai-havuz.reddet": {
+   "taslak": [],
+   "yayin": [
+    "neden"
+   ],
+   "sistem": []
+  },
   "sosyal-medya.gonderi": {
    "taslak": [
     "metin"
