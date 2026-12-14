@@ -1,0 +1,574 @@
+{
+ "_aciklama": "Trabzoon paneline özgü örnek veri sözlüğü. Üst bar, rozetler ve bildirimler buradan beslenir.",
+ "simdi": {
+  "tarih": "2026-12-12",
+  "gun": "Cumartesi",
+  "saat": "14.45",
+  "kaynak": "panel sözlüğü"
+ },
+ "personalar": {
+  "super": {
+   "ad": "Selin Aydemir",
+   "bas_harf": "SA",
+   "unvan": "Süper Admin",
+   "eposta": "selin.aydemir@trabzoon.ornek"
+  },
+  "gyy": {
+   "ad": "Ayşe Yıldız",
+   "bas_harf": "AY",
+   "unvan": "Genel Yayın Yönetmeni",
+   "eposta": "ayse.yildiz@trabzoon.ornek"
+  },
+  "editor": {
+   "ad": "Hakan Uysal",
+   "bas_harf": "HU",
+   "unvan": "Şehir Editörü",
+   "eposta": "hakan.uysal@trabzoon.ornek"
+  },
+  "kat-ed": {
+   "ad": "Burak Tan",
+   "bas_harf": "BT",
+   "unvan": "Spor Editörü",
+   "eposta": "burak.tan@trabzoon.ornek"
+  },
+  "sosyal": {
+   "ad": "Ece Demirel",
+   "bas_harf": "ED",
+   "unvan": "Sosyal Medya Uzmanı",
+   "eposta": "ece.demirel@trabzoon.ornek"
+  },
+  "analist": {
+   "ad": "Kerem Aksoy",
+   "bas_harf": "KA",
+   "unvan": "Analist",
+   "eposta": "kerem.aksoy@trabzoon.ornek"
+  },
+  "ceviri": {
+   "ad": "Deniz Kara",
+   "bas_harf": "DK",
+   "unvan": "Dil Editörü",
+   "eposta": "deniz.kara@trabzoon.ornek"
+  }
+ },
+ "rozetler": {
+  "ai_taslak": 12,
+  "yorum_bekleyen": 3,
+  "haber_yorum_bildirilen": 2,
+  "sosyal_hata": 1,
+  "haber_bekleyen": 5,
+  "gonderi_bekleyen": 7,
+  "firma_bekleyen": 6,
+  "ceviri_bekleyen": 23
+ },
+ "bildirimler": [
+  {
+   "saat": "14.40",
+   "ikon": "fa-bolt",
+   "tur": "warm",
+   "baslik": "Manşet güncellendi",
+   "metin": "Meydan düzenlemesi pazartesi başlıyor: üç etap, yeni duraklar",
+   "hedef": "haberler.vitrin",
+   "okunmadi": true
+  },
+  {
+   "saat": "14.12",
+   "ikon": "fa-language",
+   "tur": "acc",
+   "baslik": "23 çeviri onay bekliyor",
+   "metin": "Rusça 9 · Arapça 8 · önce son dakika ve duyurular",
+   "hedef": "ceviri.merkez",
+   "okunmadi": true
+  },
+  {
+   "saat": "13.52",
+   "ikon": "fa-inbox",
+   "tur": "acc",
+   "baslik": "7 yeni okur ve kurum gönderisi",
+   "metin": "Akçaabat: sahil yolunda aydınlatma direkleri yanmıyor",
+   "hedef": "haberler.okur-gonderileri",
+   "okunmadi": true
+  },
+  {
+   "saat": "13.30",
+   "ikon": "fa-triangle-exclamation",
+   "tur": "warm",
+   "baslik": "Instagram bağlantısının süresi doldu",
+   "metin": "17.00 gönderisi bekletiliyor; hesabı yeniden bağlayın",
+   "hedef": "sosyal-medya.hesaplar",
+   "okunmadi": true
+  },
+  {
+   "saat": "12.40",
+   "ikon": "fa-staff-snake",
+   "tur": "info",
+   "baslik": "Nöbet çizelgesi eksik",
+   "metin": "11 ilçe için bugünkü nöbetçi eczane listesi gelmedi",
+   "hedef": "sehir.eczaneler",
+   "okunmadi": false
+  },
+  {
+   "saat": "12.10",
+   "ikon": "fa-rss",
+   "tur": "ok",
+   "baslik": "ASKF duyurusu geldi",
+   "metin": "Süper Amatör Lig 11. hafta programı kaynak havuzunda",
+   "hedef": "ai-havuz.havuz",
+   "okunmadi": false
+  }
+ ],
+ "medya_havuzu": {
+  "_not": "Trabzoon çizimleri (düz vektör illüstrasyon). Fotoğraf arşivi bağlanana kadar medya havuzunun örnek içeriğidir; telif Trabzoon’a aittir.",
+  "kok": "veri/gorsel/",
+  "kucuk": "veri/gorsel/kucuk/",
+  "gorseller": [
+   {
+    "dosya": "p117.jpg",
+    "ad": "Meydan ve dolmuş",
+    "klasor": "Trabzoon",
+    "kaynak": "Trabzoon · illüstrasyon",
+    "olcu": "1200×800",
+    "etiket": {
+     "kategori": "Gündem",
+     "kisiler": [
+      "Trabzon Büyükşehir Belediyesi"
+     ],
+     "etiketler": [
+      "Meydan",
+      "ulaşım",
+      "şehir"
+     ]
+    }
+   },
+   {
+    "dosya": "p122.jpg",
+    "ad": "Sahil ve dalga",
+    "klasor": "Trabzoon",
+    "kaynak": "Trabzoon · illüstrasyon",
+    "olcu": "1200×800",
+    "etiket": {
+     "kategori": "Keşfet",
+     "kisiler": [],
+     "etiketler": [
+      "sahil",
+      "hava durumu",
+      "deniz"
+     ]
+    }
+   },
+   {
+    "dosya": "p133.jpg",
+    "ad": "Gece Trabzon",
+    "klasor": "Trabzoon",
+    "kaynak": "Trabzoon · illüstrasyon",
+    "olcu": "1200×800",
+    "etiket": {
+     "kategori": "Gündem",
+     "kisiler": [
+      "Trabzon Büyükşehir Belediyesi"
+     ],
+     "etiketler": [
+      "gece",
+      "şehir",
+      "Boztepe"
+     ]
+    }
+   },
+   {
+    "dosya": "p155.jpg",
+    "ad": "Sahil yolu",
+    "klasor": "Trabzoon",
+    "kaynak": "Trabzoon · illüstrasyon",
+    "olcu": "1200×800",
+    "etiket": {
+     "kategori": "Gündem",
+     "kisiler": [
+      "Karayolları"
+     ],
+     "etiketler": [
+      "ulaşım",
+      "sahil yolu"
+     ]
+    }
+   },
+   {
+    "dosya": "p158.jpg",
+    "ad": "Çarşı caddesi",
+    "klasor": "Trabzoon",
+    "kaynak": "Trabzoon · illüstrasyon",
+    "olcu": "1200×800",
+    "etiket": {
+     "kategori": "Gündem",
+     "kisiler": [],
+     "etiketler": [
+      "çarşı",
+      "şehir"
+     ]
+    }
+   },
+   {
+    "dosya": "p163.jpg",
+    "ad": "Fındık",
+    "klasor": "Trabzoon",
+    "kaynak": "Trabzoon · illüstrasyon",
+    "olcu": "1200×800",
+    "etiket": {
+     "kategori": "Ekonomi",
+     "kisiler": [
+      "Trabzon Ticaret Borsası"
+     ],
+     "etiketler": [
+      "fındık",
+      "ekonomi"
+     ]
+    }
+   },
+   {
+    "dosya": "p164.jpg",
+    "ad": "Kütüphane rafları",
+    "klasor": "Trabzoon",
+    "kaynak": "Trabzoon · illüstrasyon",
+    "olcu": "1200×800",
+    "etiket": {
+     "kategori": "Eğitim",
+     "kisiler": [
+      "Karadeniz Teknik Üniversitesi"
+     ],
+     "etiketler": [
+      "eğitim",
+      "kütüphane"
+     ]
+    }
+   },
+   {
+    "dosya": "p178.jpg",
+    "ad": "Sisli yayla",
+    "klasor": "Trabzoon",
+    "kaynak": "Trabzoon · illüstrasyon",
+    "olcu": "1200×800",
+    "etiket": {
+     "kategori": "Keşfet",
+     "kisiler": [],
+     "etiketler": [
+      "sis",
+      "yayla",
+      "hava durumu"
+     ]
+    }
+   },
+   {
+    "dosya": "p180.jpg",
+    "ad": "Çay bahçesi yolu",
+    "klasor": "Trabzoon",
+    "kaynak": "Trabzoon · illüstrasyon",
+    "olcu": "1200×800",
+    "etiket": {
+     "kategori": "Keşfet",
+     "kisiler": [],
+     "etiketler": [
+      "çay",
+      "tarım"
+     ]
+    }
+   },
+   {
+    "dosya": "p182.jpg",
+    "ad": "Karlı yayla yolu",
+    "klasor": "Trabzoon",
+    "kaynak": "Trabzoon · illüstrasyon",
+    "olcu": "1200×800",
+    "etiket": {
+     "kategori": "İlçeler",
+     "kisiler": [
+      "Karayolları"
+     ],
+     "etiketler": [
+      "kar",
+      "yol durumu"
+     ]
+    }
+   },
+   {
+    "dosya": "p183.jpg",
+    "ad": "Uzungöl’de kış",
+    "klasor": "Trabzoon",
+    "kaynak": "Trabzoon · illüstrasyon",
+    "olcu": "1200×800",
+    "etiket": {
+     "kategori": "İlçeler",
+     "kisiler": [
+      "Çaykara Kaymakamlığı"
+     ],
+     "etiketler": [
+      "kar",
+      "Uzungöl",
+      "Çaykara"
+     ]
+    }
+   },
+   {
+    "dosya": "p188.jpg",
+    "ad": "Liman ve şehir silueti",
+    "klasor": "Trabzoon",
+    "kaynak": "Trabzoon · illüstrasyon",
+    "olcu": "1200×800",
+    "etiket": {
+     "kategori": "Ekonomi",
+     "kisiler": [
+      "Trabzon Limanı"
+     ],
+     "etiketler": [
+      "liman",
+      "ekonomi"
+     ]
+    }
+   },
+   {
+    "dosya": "p192.jpg",
+    "ad": "Ahşap ev penceresi",
+    "klasor": "Trabzoon",
+    "kaynak": "Trabzoon · illüstrasyon",
+    "olcu": "1200×800",
+    "etiket": {
+     "kategori": "Kültür-Sanat",
+     "kisiler": [],
+     "etiketler": [
+      "yaşam",
+      "ahşap ev"
+     ]
+    }
+   },
+   {
+    "dosya": "p193.jpg",
+    "ad": "Pazar yeri",
+    "klasor": "Trabzoon",
+    "kaynak": "Trabzoon · illüstrasyon",
+    "olcu": "1200×800",
+    "etiket": {
+     "kategori": "Ekonomi",
+     "kisiler": [
+      "Trabzon Ticaret Borsası"
+     ],
+     "etiketler": [
+      "pazar",
+      "fiyat"
+     ]
+    }
+   },
+   {
+    "dosya": "p195.jpg",
+    "ad": "Liman ve gemi",
+    "klasor": "Trabzoon",
+    "kaynak": "Trabzoon · illüstrasyon",
+    "olcu": "1200×800",
+    "etiket": {
+     "kategori": "Ekonomi",
+     "kisiler": [
+      "Trabzon Limanı"
+     ],
+     "etiketler": [
+      "deniz",
+      "liman"
+     ]
+    }
+   },
+   {
+    "dosya": "p203.jpg",
+    "ad": "Sahil yürüyüş yolu",
+    "klasor": "Trabzoon",
+    "kaynak": "Trabzoon · illüstrasyon",
+    "olcu": "1200×800",
+    "etiket": {
+     "kategori": "Keşfet",
+     "kisiler": [],
+     "etiketler": [
+      "sahil",
+      "yaşam"
+     ]
+    }
+   }
+  ],
+  "etiket_havuzu": {
+   "kategoriler": [
+    "Gündem",
+    "İlçeler",
+    "Ekonomi",
+    "Eğitim",
+    "Sağlık",
+    "Kültür-Sanat",
+    "Gurbetten",
+    "Spor",
+    "Keşfet"
+   ],
+   "kisiler": [
+    {
+     "ad": "Trabzon Büyükşehir Belediyesi",
+     "kisaltma": "TBB",
+     "tur": "Kurum"
+    },
+    {
+     "ad": "Trabzon Valiliği",
+     "kisaltma": "Valilik",
+     "tur": "Kurum"
+    },
+    {
+     "ad": "Karadeniz Teknik Üniversitesi",
+     "kisaltma": "KTÜ",
+     "tur": "Kurum"
+    },
+    {
+     "ad": "Trabzon Ticaret Borsası",
+     "kisaltma": "TTB",
+     "tur": "Kurum"
+    },
+    {
+     "ad": "Trabzon Limanı",
+     "kisaltma": "Liman",
+     "tur": "Kurum"
+    },
+    {
+     "ad": "Karayolları",
+     "kisaltma": "KGM",
+     "tur": "Kurum"
+    },
+    {
+     "ad": "Çaykara Kaymakamlığı",
+     "kisaltma": "Çaykara",
+     "tur": "Kurum"
+    },
+    {
+     "ad": "Trabzonspor",
+     "kisaltma": "TS",
+     "tur": "Kurum"
+    },
+    {
+     "ad": "Amatör Spor Kulüpleri Federasyonu",
+     "kisaltma": "ASKF",
+     "tur": "Kurum"
+    }
+   ],
+   "etiketler": [
+    "Boztepe",
+    "Meydan",
+    "Uzungöl",
+    "ahşap ev",
+    "deniz",
+    "ekonomi",
+    "eğitim",
+    "fiyat",
+    "fındık",
+    "gece",
+    "hava durumu",
+    "kar",
+    "kütüphane",
+    "liman",
+    "pazar",
+    "sahil",
+    "sahil yolu",
+    "sis",
+    "tarım",
+    "ulaşım",
+    "yayla",
+    "yaşam",
+    "yol durumu",
+    "Çaykara",
+    "çarşı",
+    "çay",
+    "şehir"
+   ]
+  },
+  "dis_kaynakli": {
+   "_not": "Dış kaynaklı görsel kullanılmıyor.",
+   "gorseller": []
+  }
+ },
+ "sosyal_hesap_onerileri": {
+  "_not": "Öneri listesi panel sözlüğünden gelir; canlıda bağlı hesabın platform bağlantısından aranır.",
+  "hesaplar": [
+   {
+    "ad": "Trabzoon",
+    "tutamac": "trabzoon",
+    "tur": "Kurum hesabı",
+    "onayli": true
+   },
+   {
+    "ad": "Trabzoon Spor",
+    "tutamac": "trabzoonspor",
+    "tur": "Kurum hesabı",
+    "onayli": false
+   },
+   {
+    "ad": "Trabzoon News",
+    "tutamac": "trabzoon_en",
+    "tur": "Kurum hesabı · English",
+    "onayli": false
+   },
+   {
+    "ad": "Mehmet Koçak",
+    "tutamac": "mehmetkocak_tz",
+    "tur": "Şehir Editörü",
+    "onayli": false
+   },
+   {
+    "ad": "Ayşe Yıldız",
+    "tutamac": "ayseyildiz_tz",
+    "tur": "Genel Yayın Yönetmeni",
+    "onayli": false
+   },
+   {
+    "ad": "Hakan Uysal",
+    "tutamac": "hakanuysal_tz",
+    "tur": "Şehir Muhabiri",
+    "onayli": false
+   },
+   {
+    "ad": "Zeynep Ak",
+    "tutamac": "zeynepak_tz",
+    "tur": "İlçeler Muhabiri",
+    "onayli": false
+   },
+   {
+    "ad": "Can Demir",
+    "tutamac": "candemir_tz",
+    "tur": "Ekonomi Muhabiri",
+    "onayli": false
+   },
+   {
+    "ad": "Sibel Arslan",
+    "tutamac": "sibelarslan_tz",
+    "tur": "Gurbet ve Kültür Muhabiri",
+    "onayli": false
+   },
+   {
+    "ad": "Burak Tan",
+    "tutamac": "buraktan_tz",
+    "tur": "Spor Editörü",
+    "onayli": false
+   },
+   {
+    "ad": "Murat Tekin",
+    "tutamac": "murattekin_tz",
+    "tur": "Futbol Yorumcusu",
+    "onayli": false
+   }
+  ],
+  "etiketler": [
+   "Trabzon",
+   "Trabzonspor",
+   "Uzungöl",
+   "Akçaabat",
+   "Fındık",
+   "Karadeniz",
+   "SonDakika",
+   "Yayla",
+   "Horon",
+   "Etkinlik"
+  ],
+  "konumlar": [
+   "Trabzon",
+   "Ortahisar, Trabzon",
+   "Akçaabat, Trabzon",
+   "Uzungöl, Çaykara",
+   "Papara Park, Trabzon"
+  ]
+ }
+}

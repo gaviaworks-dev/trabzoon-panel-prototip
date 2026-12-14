@@ -1,0 +1,50 @@
+/* =====================================================================
+   PANEL · paylaşım kalıbı çerçeveleri (yalnız kalıp kullanan sayfalar yükler:
+   Sosyal Medya › Paylaşım Kalıpları, Kalıp Görselleri, Gönderi Oluştur, haber düzenleme Sosyal Medya sekmesi).
+   Kalıbın kendisi kalip/kalip.css'te; burada yalnız panelde kalıbı gösteren kap ve galeri. Sınıflar q5- önekli.
+   ===================================================================== */
+
+/* kalıp çerçevesi: oran --q5-oran (ör. 4/5) ile; içindeki iframe kabı doldurur */
+.q5-kalip-cerceve{position:relative;inline-size:100%;aspect-ratio:var(--q5-oran,4/5);overflow:hidden;border-radius:var(--radius-sm);background:var(--bg);box-shadow:var(--sh-sm)}
+.q5-kalip-cerceve>iframe{position:absolute;inset:0;inline-size:100%;block-size:100%;border:0;pointer-events:none}
+.q5-kalip-cerceve>a{position:absolute;inset:0;z-index:1;border-radius:inherit}
+.q5-kalip-cerceve>a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+
+/* galeri: bir türün ölçüleri aynı yükseklikte yan yana; dar ekranda alt alta */
+.q5-kalip-sira{display:flex;flex-wrap:wrap;align-items:flex-start;gap:18px;min-inline-size:0}
+.q5-kalip-kare{--q5-yuk:250px;flex:0 1 auto;inline-size:calc(var(--q5-yuk) * var(--q5-en-boy,.8));max-inline-size:100%;min-inline-size:0;margin:0;display:flex;flex-direction:column;gap:8px}
+.q5-kalip-kare[hidden]{display:none}
+.q5-kalip-kare figcaption{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:var(--fs-12);color:var(--muted)}
+.q5-kalip-kare figcaption b{color:var(--slate);font-weight:var(--fw-kalin)}
+.q5-kalip-tur[hidden]{display:none}
+.q5-kalip-tur .pc-head{flex-wrap:wrap;gap:8px 12px}
+/* ölçü çipleri araç satırının üstünde ayrı sıra: dar ekranda alt satıra sarılır (araç satırı çipleri gizlediği için ayrı) */
+.q5-kalip-olcu{padding:12px 22px;border-bottom:1px solid var(--line)}
+.q5-kalip-olcu .chips{flex-wrap:wrap}
+.q5-kalip-tur .pc-head .pstat{display:inline-flex;white-space:normal;max-inline-size:100%}
+.q5-kalip-havuz .kb-slayt-kapak{justify-self:start}
+.q5-kalip-mecra{display:inline-flex;flex-wrap:wrap;gap:6px}
+.q5-kalip-mecra i{font-size:var(--fs-12)}
+
+/* Kalıp Görselleri: kalıp ve alt tür seçimine göre görünen havuz; satır çekirdek .kb-slayt düzenini kullanır */
+.q5-kalip-havuz[hidden]{display:none}
+.q5-kalip-bilgi{display:flex;flex-direction:column;gap:2px}
+.q5-kalip-bilgi b{overflow-wrap:anywhere}
+@media(max-width:768px){.kb-slayt .q5-kalip-sil{grid-area:s}}
+
+/* sosyal sekme ve Gönderi Oluştur önizlemesi: kalıp çerçevesi önizleme görselinin yerini alır (kalip/sekme.js) */
+.q5-kalip-onizle{position:absolute;inset:0;inline-size:100%;block-size:100%;border:0;pointer-events:none;background:transparent}
+
+@media(max-width:560px){
+  .q5-kalip-olcu{padding:10px 16px}
+  /* bu ekranın araç satırı liste süzgeci değil, görünüm seçimi: dar ekranda iki seçim alt alta sarılır */
+  .q5-kalip-arac{overflow:visible;block-size:auto;flex-wrap:wrap}
+  .q5-kalip-arac .kb-arac-sag{justify-content:flex-start;flex-wrap:wrap;block-size:auto;min-inline-size:0}
+  .q5-kalip-arac .kb-secim{max-inline-size:100%}
+  .q5-kalip-kare{--q5-yuk:200px}
+  .q5-kalip-sira{gap:12px}
+}
+
+/* Haber düzenleme › Sosyal Medya sekmesi: rolün salt okunur olduğu alan (kalip/sekme.js; Analist) */
+.q5-sosyal-alan{border:0;margin:0;padding:0;min-inline-size:0}
+.q5-salt .kb-platformlar,.q5-salt .form-grid{opacity:.72}

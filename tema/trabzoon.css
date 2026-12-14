@@ -1,0 +1,63 @@
+/* =====================================================================
+   TEMA · Trabzoon — YALNIZCA RENK VE LOGO
+   Yazı tipi, köşe, boşluk ve bileşen ölçüleri cekirdek/css/kabuk.css ve bilesen.css'tedir;
+   referans panelle birebir aynıdır. Renkler trabzoon.com kurumsal renklerinden gelir:
+   bordo #7A1030 (ana), mavi #1C6EA4 (vurgu).
+   ===================================================================== */
+:root{
+  --marka-10:#FBF1F4; --marka-25:#F6E3E9; --marka-50:#EDC7D2; --marka-100:#DFA0B2; --marka-200:#C4627D;
+  --marka-300:#7A1030; --marka-400:#650D28; --marka-500:#550B22; --marka-600:#7A1030; --marka-700:#7A1030;
+  --marka-800:#4A0A1E; --marka-900:#2B0611;
+  --acc:var(--marka-300);
+  --acc-deep:var(--marka-400);
+  --acc-rgb:122,16,48;
+  --acc-ink:var(--marka-700);
+  --on-acc:#FFFFFF;
+
+  --btn-bg:var(--marka-300);
+  --btn-fg:#FFFFFF;
+  --btn-bg-hover:var(--marka-400);
+
+  --ink:#121212;
+  --slate:#14283A;
+  --slate-2:#44525F;
+  --muted:#667380;
+  --line:#E6EAEE;
+  --line-2:#D6DCE2;
+  --paper:#FFFFFF;
+  --bg:#F3F6F9;
+  --golge-rgb:16,38,58;
+  --perde:rgba(13,32,49,.55);
+
+  --ok:#19750A;       --ok-tint:#E6F3E2;
+  --warn:#9A5B00;     --warn-tint:#FFF1D6;
+  --danger:#C8102E;   --danger-tint:#FBE7EA; --danger-deep:#A30D25;
+  --info:#1C6EA4;     --info-tint:#E1EEF7;
+
+  /* yan menü: koyu lacivert zemin, etkin kalem bordo */
+  --menu-bg:#0F2536;
+  --menu-glow:rgba(28,110,164,.22);
+  --on-menu:rgba(255,255,255,.82);
+  --on-menu-mut:rgba(255,255,255,.56);
+  --on-menu-faint:rgba(255,255,255,.42);
+  --menu-hair:rgba(255,255,255,.10);
+  --menu-hover:rgba(255,255,255,.07);
+  --menu-hover-fg:#FFFFFF;
+  --menu-active-bg:var(--acc);
+  --menu-active-fg:#FFFFFF;
+  --menu-active-icon:#FFFFFF;
+  --menu-active-cnt-bg:#FFFFFF;
+  --menu-active-cnt-fg:var(--acc);
+  --menu-accent:#7FC1EA;
+  --menu-cnt-bg:#1C6EA4;
+  --menu-cnt-fg:#FFFFFF;
+  --sig-filter:brightness(0) invert(1);
+
+  /* kategori renkleri: trabzoon.com bölüm renkleri */
+  --kat-gundem:#7A1030; --kat-spor:#1C6EA4; --kat-finans:#2A8A6A; --kat-kadin:#8A4FB0;
+  --kat-savunma:#B8551A; --kat-dunya:#17507A; --kat-kampus:#5A6470; --kat-kesfet:#1E7B3C; --kat-kose:#A1442B;
+}
+:root{--logo-oran:4.1}
+.kb-logo{background-image:url("trabzoon.svg")}
+.kb-logo-isaret{background-image:url("trabzoon-isaret.svg")}
+.kb-logo-acik{background-image:url("trabzoon-koyu.svg")}
