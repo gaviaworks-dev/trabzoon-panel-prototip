@@ -3187,17 +3187,21 @@
      "baslik": "Okur Görüşleri",
      "ikon": "fa-comments",
      "dosya": "moduller/etkilesim/index.html",
-     "hazir": true,
-     "menude": true,
-     "rozet": "yorum_bekleyen"
+     "hazir": false,
+     "menude": false,
+     "rozet": "yorum_bekleyen",
+     "acik": false,
+     "kaldirildi": "Okur Görüşleri yok (karar 14.12.2026); sayfa dosyası trabzoon-web/arsiv/prototip-gece-ortusu-2026-12-14/panel/moduller/etkilesim/index.html altında"
     },
     {
      "id": "yorumlar-duzenle",
      "baslik": "Görüş Düzenle",
      "ikon": "fa-comments",
      "dosya": "moduller/etkilesim/index-duzenle.html",
-     "hazir": true,
-     "menude": false
+     "hazir": false,
+     "menude": false,
+     "acik": false,
+     "kaldirildi": "Okur Görüşleri yok (karar 14.12.2026); sayfa dosyası trabzoon-web/arsiv/prototip-gece-ortusu-2026-12-14/panel/moduller/etkilesim/index-duzenle.html altında"
     },
     {
      "id": "haber-yorumlari",

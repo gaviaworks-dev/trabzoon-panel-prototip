@@ -18,12 +18,11 @@
    - Kalıba özgü alanlar: .frow[data-kalip-alanlari="<kalıp>"] satırları; yalnız seçili kalıbınkiler açık. Değer okuyan öğe
      [data-kalip-alan="<anahtar>"] (finput değeri; .kb-secim data-deger; gün seçicide gizli girdi). Dolu değerler kart adresine
      <anahtar>=<değer> olarak geçer (kalip.js örnek verinin üstüne yazar). Alan hatası adı (data-alan-id) yalnız açık kalıbın öğesinde.
-   - Görselde Vurgu: #gnKalipVurgu → vurgu= (boşsa başlık vurgusuz çizilir).
    - Alt Tür: #gnKalipAlt (kb-secim; düğmelerin data-kalip'i hangi kalıba ait olduğunu söyler) → alt=. Kalıp değişince o kalıbın
      alt türleri görünür, önerilen (data-oneri; yoksa ilk) seçilir; alt türü olmayan kalıpta satır (#gnKalipAltSatir) gizli.
    - Havuz: [data-gn-havuz] (Canlı Önizleme altı; data-gn-havuz-veri = {kalıp: {alt: [görsel…] | null}}). Gönderinin kendi görseli
      yoksa açılır: küçük resimler (kb-oranlar), ilk = varsayılan; seçilen #gnKalipHavuz'a yazılır, kart adresine gorsel= geçer.
-     Havuz boşsa kb-hata-not (Kalıp Görselleri bağlantısı); null (Maç Sonucu kartı çizilir) ise havuz gizli.
+     Havuz boşsa kb-hata-not (Kalıp Görselleri bağlantısı); null ise havuz gizli (Maç Sonucu da fotoğraflı: Beyar 14.12).
    ===================================================================== */
 (function(){
   'use strict';
@@ -42,7 +41,7 @@
     var h = ornekSec(S);
     var Z = 0;
     S.setAttribute('data-kalip-ornek', h);
-    var KV = S.querySelector('#gnKalipVurgu'), KA = S.querySelector('#gnKalipAlt'), KAS = S.querySelector('#gnKalipAltSatir'), KH = S.querySelector('#gnKalipHavuz');
+    var KA = S.querySelector('#gnKalipAlt'), KAS = S.querySelector('#gnKalipAltSatir'), KH = S.querySelector('#gnKalipHavuz');
     var HB = document.querySelector('[data-gn-havuz]'), GA = document.getElementById('gnGorsel'), HV = {};
     if(HB){ try { HV = JSON.parse(HB.getAttribute('data-gn-havuz-veri') || '{}'); } catch(_){ HV = {}; } }
     function secim(){ var r = S.querySelector('input[name="soKalip"]:checked'); return r ? r.value : 'haber'; }
@@ -55,7 +54,6 @@
         r.hidden = r.getAttribute('data-kalip-alanlari') !== kod;
         r.querySelectorAll('[data-kalip-hata]').forEach(function(x){ if(r.hidden) x.removeAttribute('data-alan-id'); else x.setAttribute('data-alan-id', x.getAttribute('data-kalip-hata')); });
       });
-      if(KV){ var vr = KV.closest('.frow'); if(vr) vr.hidden = kod === 'yok'; }
     }
     function alanDeger(i){
       if(i.classList.contains('kb-secim')) return i.dataset.deger || '';
@@ -117,7 +115,6 @@
     /* ---- kart adresi ---- */
     function parametreler(tur, olcu){
       var p = { tur: tur, olcu: olcu, h: h };
-      if(KV) p.vurgu = KV.value.trim();
       var a = alt(); if(a) p.alt = a;
       var g = havuzSecili(); if(g) p.gorsel = g;
       var o = alanlar(); Object.keys(o).forEach(function(k){ if(!(k in p)) p[k] = o[k]; });
@@ -150,7 +147,7 @@
     S.addEventListener('change', function(e){ if(e.target.name === 'soKalip'){ kalipDegisti(); sonra(10); } });
     S.addEventListener('click', function(e){ if(e.target.closest('.kb-platform, .kb-oran, .kb-secim-liste button')) sonra(60); });
     /* alan değerleri: yazarken gecikmeli, seçimde hemen */
-    S.addEventListener('input', function(e){ var t = e.target; if(t.closest && (t.closest('[data-kalip-alanlari]') || t === KV)) sonra(350); });
+    S.addEventListener('input', function(e){ var t = e.target; if(t.closest && t.closest('[data-kalip-alanlari]')) sonra(350); });
     ['kb-secim', 'kb-tarih'].forEach(function(ev){ S.addEventListener(ev, function(e){
       if(KA && e.target === KA){ if(KH) KH.value = ''; altYaz(KA.dataset.deger || ''); havuzYaz(); }
       if(e.target.closest && e.target.closest('[data-kalip-alanlari], #gnKalipAltSatir')) sonra(20);

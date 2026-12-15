@@ -6,6 +6,7 @@
      b (kart başlığı) · vurgu (başlıkta/sözde vurgulanan öbek; boş = vurgusuz) · saat · alt (alt tür: haber → kategori rengi,
      spor → mac | haber, etkinlik → konser | senlik, alinti → kose | roportaj) · gorsel (havuz görseli, pNNN) ·
      spor: ev, dep, skor ("2-0"), lig, durum · etkinlik: tarih (YYYY-AA-GG), mekan, not · alinti: soz, kim, unvan.
+   Görünüm: Gece Örtüsü (seçilen kalıp, 14.12.2026); logo tek dosyadan: kalip/logo-yazi.svg (geçici yazı logosu).
    Kart kendi piksel ölçüsünde çizilir ve pencereye sığacak biçimde ölçeklenir (contain, ortalı).
    Uzun başlık, kendine ayrılan satır sayısına sığana kadar küçülür (data-sigdir). */
 (function(){
@@ -73,49 +74,55 @@
     var m = es(metin); if(!v) return m; var ve = es(v), i = m.indexOf(ve);
     return i < 0 ? m : m.slice(0, i) + '<span class="q5-k-vurgu">' + ve + '</span>' + m.slice(i + ve.length);
   }
+  /* GECE ÖRTÜSÜ (seçilen kalıp: Yasin Bey ve Beyar, 14.12.2026): tam fotoğraf, üstte ve altta nötr siyah örtü; logo sol üstte;
+     altta yatay küçük kategori (yanında kategori renginde kare; son dakikada kırmızı etiket), beyaz başlık, tarih satırı.
+     Vurgu kutusu, kısa çizgi, dikey etiket, takvim yaprağı ve rakam kutusu yok. */
   var renkKat = (tur === 'sondakika' || (tur === 'hikaye' && h.sondakika && q.get('tur') === 'sondakika')) ? 'sondakika' : (tur === 'spor' ? 'spor' : (tur === 'etkinlik' ? 'etkinlik' : h.kat));
   var R = T.renkler[renkKat] || T.renkler.gundem, katAd = (T.renkler[h.kat] || R).ad;
   var foto = '<div class="q5-k-foto" style="background-image:url(../veri/gorsel/' + es(h.gorsel) + '.jpg);background-position:' + es(h.odak || '50% 50%') + '"></div>';
-  var logo = '<span class="q5-k-logo" role="img" aria-label="Logo"></span>';
-  var cizgi = '<span class="q5-k-cizgi"></span>';
-  var dikey = '<div class="q5-k-dikey"><b>' + es(katAd) + '</b>' + (h.ilce && h.ilce !== katAd ? '<span> · ' + es(h.ilce) + '</span>' : '') + '</div>';
-  var satir = { ig: 4, kare: 3, x: 3, fb: 3, hikaye: 5 }[olcu];
+  var ortu = '<div class="q5-k-ortu"></div>';
+  var logo = '<span class="q5-k-logo" role="img" aria-label="trabzoon"></span>';
+  var ilceEk = h.ilce && h.ilce !== katAd ? ' · ' + es(h.ilce) : '';
+  function kat(ic){ return '<p class="q5-k-kat"><span>' + ic + '</span></p>'; }
+  var sdKat = '<p class="q5-k-kat q5-k-kat-sd"><span class="q5-k-nokta" aria-hidden="true"></span>Son Dakika</p>';
+  var satir = { ig: 5, kare: 4, x: 3, fb: 3, hikaye: 5 }[olcu];
   var ic = '', tip = tur;
 
   if(tur === 'haber' || tur === 'sondakika' || (tur === 'spor' && !h.mac)){
-    var rozet = tur === 'sondakika' ? '<div class="q5-k-rozet"><span class="q5-k-nokta"></span>Son Dakika<span class="q5-k-ayrac"></span>' + es(h.saat) + '</div>' : '';
-    ic = foto + '<div class="q5-k-ortu"></div>' + logo + dikey +
-      '<div class="q5-k-govde">' + rozet + cizgi + '<h1 class="q5-k-baslik" data-sigdir="' + satir + '">' + vurgula(h.baslik, h.vurgu) + '</h1>' +
-      '<div class="q5-k-tarih">' + es(h.tarih) + (tur === 'sondakika' ? '' : ' · ' + es(h.saat)) + '</div></div>';
+    ic = foto + ortu + logo +
+      '<div class="q5-k-govde">' + (tur === 'sondakika' ? sdKat : kat('<span class="q5-k-katad">' + es(katAd) + '</span>' + ilceEk)) +
+      '<h1 class="q5-k-baslik" data-sigdir="' + satir + '">' + vurgula(h.baslik, h.vurgu) + '</h1>' +
+      '<p class="q5-k-tarih">' + es(h.tarih) + ' · ' + es(h.saat) + '</p></div>';
     tip = tur === 'spor' ? 'haber' : tur;
   } else if(tur === 'spor'){
     var M = h.mac;
-    ic = '<div class="q5-k-zemin"></div>' + logo + '<div class="q5-k-lig">' + es(M.lig) + '</div>' +
-      '<div class="q5-k-skor-govde"><div class="q5-k-durum">' + es(M.durum) + '</div>' +
-      '<div class="q5-k-takimlar"><div class="q5-k-takim"><span class="q5-k-arma">' + es(M.evKisa) + '</span><b>' + es(M.ev) + '</b></div>' +
-      '<div class="q5-k-skor"><span>' + M.evSkor + '</span><i></i><span>' + M.depSkor + '</span></div>' +
-      '<div class="q5-k-takim"><span class="q5-k-arma">' + es(M.depKisa) + '</span><b>' + es(M.dep) + '</b></div></div>' +
-      '<div class="q5-k-ara">' + es(M.ara) + ' · ' + es(M.yer) + '</div></div>' +
-      '<div class="q5-k-alt">' + cizgi + '<div class="q5-k-tarih">' + es(h.tarih) + '</div></div>';
+    ic = foto + ortu + logo +
+      '<div class="q5-k-govde">' + kat('<span class="q5-k-katad">' + es(R.ad) + '</span> · <span class="q5-k-durum">' + es(M.durum) + '</span>') +
+      '<p class="q5-k-lig">' + es(M.lig) + '</p>' +
+      '<div class="q5-k-takimlar"><p class="q5-k-takim"><b>' + es(M.ev) + '</b></p>' +
+      '<p class="q5-k-skor"><span>' + M.evSkor + '</span><i aria-hidden="true">–</i><span>' + M.depSkor + '</span></p>' +
+      '<p class="q5-k-takim"><b>' + es(M.dep) + '</b></p></div>' +
+      '<p class="q5-k-acik">' + es(M.ara) + '</p>' +
+      '<p class="q5-k-tarih">' + es(h.tarih) + ' · ' + es(h.saat) + ' · ' + es(M.yer) + '</p></div>';
   } else if(tur === 'etkinlik'){
     var E = h.etkinlik || (function(){ var p = (h.tarih || '').split(' '); return { gun: p[0], ay: p[1], gunAd: '', saat: h.saat, mekan: h.ilce, tur: katAd, not: '' }; })();
-    ic = foto + '<div class="q5-k-ortu"></div>' + logo +
-      '<div class="q5-k-panel"><div class="q5-k-takvim"><b>' + es(E.gun) + '</b><span>' + es(E.ay) + '</span>' + (E.gunAd ? '<small>' + es(E.gunAd) + '</small>' : '') + '</div>' +
-      '<div class="q5-k-govde"><div class="q5-k-etk">' + es(E.tur) + ' · ' + es(h.ilce) + '</div>' + cizgi +
-      '<h1 class="q5-k-baslik" data-sigdir="' + (olcu === 'ig' || olcu === 'hikaye' ? 3 : 2) + '">' + vurgula(h.baslik, h.vurgu) + '</h1>' +
-      '<div class="q5-k-meta"><span class="q5-k-ikon-saat"></span>' + es(E.saat) + ' · ' + es(E.mekan) + '</div>' +
-      (E.not ? '<div class="q5-k-not">' + es(E.not) + '</div>' : '') + '</div></div>';
+    ic = foto + ortu + logo +
+      '<div class="q5-k-govde">' + kat('<span class="q5-k-etk">' + es(E.tur) + ' · ' + es(h.ilce) + '</span>') +
+      '<h1 class="q5-k-baslik" data-sigdir="' + (olcu === 'ig' || olcu === 'hikaye' ? 4 : olcu === 'kare' ? 3 : 2) + '">' + vurgula(h.baslik, h.vurgu) + '</h1>' +
+      (E.not ? '<p class="q5-k-acik q5-k-not">' + es(E.not) + '</p>' : '') +
+      '<p class="q5-k-tarih q5-k-meta">' + es(h.tarih) + (E.gunAd ? ', ' + es(E.gunAd) : '') + ' · ' + es(E.saat) + ' · ' + es(E.mekan) + '</p></div>';
   } else if(tur === 'alinti'){
     var A = h.alinti || { soz: h.baslik, vurgu: h.vurgu, kim: katAd, unvan: h.tarih };
-    ic = '<div class="q5-k-zemin"></div>' + logo + '<div class="q5-k-etiket">' + es(h.etiket || katAd) + '</div>' +
-      '<div class="q5-k-yuvarlak" style="background-image:url(../veri/gorsel/' + es(h.gorsel) + '.jpg);background-position:' + es(h.odak || '50% 50%') + '"></div>' +
-      '<div class="q5-k-govde" data-ust-yok><div class="q5-k-tirnak" aria-hidden="true">“</div><blockquote class="q5-k-baslik q5-k-soz" data-sigdir="' + (olcu === 'ig' ? 5 : olcu === 'kare' ? 4 : 3) + '">' + vurgula(A.soz, A.vurgu) + '</blockquote>' +
-      cizgi + '<div class="q5-k-kim"><b>' + es(A.kim) + '</b><span>' + es(A.unvan) + '</span></div></div>';
+    ic = foto + ortu + logo +
+      '<div class="q5-k-govde">' + kat('<span class="q5-k-etiket">' + es(h.etiket || katAd) + '</span>') +
+      '<blockquote class="q5-k-baslik q5-k-soz" data-sigdir="' + (olcu === 'ig' ? 5 : olcu === 'kare' ? 4 : 3) + '">' + vurgula(A.soz, A.vurgu) + '</blockquote>' +
+      '<div class="q5-k-kim"><b>' + es(A.kim) + '</b><span>' + es(A.unvan) + '</span></div>' +
+      '<p class="q5-k-tarih">' + es(h.tarih) + '</p></div>';
   } else { /* hikaye */
     var sd = q.get('tur') === 'sondakika';
-    ic = foto + '<div class="q5-k-ortu"></div>' + logo +
-      '<div class="q5-k-govde">' + (sd ? '<div class="q5-k-rozet"><span class="q5-k-nokta"></span>Son Dakika<span class="q5-k-ayrac"></span>' + es(h.saat) + '</div>' : '<div class="q5-k-hap">' + es(katAd) + (h.ilce && h.ilce !== katAd ? ' · ' + es(h.ilce) : '') + '</div>') +
-      cizgi + '<h1 class="q5-k-baslik" data-sigdir="' + satir + '">' + vurgula(h.baslik, h.vurgu) + '</h1><div class="q5-k-tarih">' + es(h.tarih) + ' · ' + es(h.saat) + '</div></div>' +
+    ic = foto + ortu + logo +
+      '<div class="q5-k-govde">' + (sd ? sdKat : kat('<span class="q5-k-katad">' + es(katAd) + '</span>' + ilceEk)) +
+      '<h1 class="q5-k-baslik" data-sigdir="' + satir + '">' + vurgula(h.baslik, h.vurgu) + '</h1><p class="q5-k-tarih">' + es(h.tarih) + ' · ' + es(h.saat) + '</p></div>' +
       '<div class="q5-k-devam"><span class="q5-k-ok" aria-hidden="true"></span><span><b>Haberin devamı</b>trabzoon.com</span></div>';
     tip = 'hikaye';
   }

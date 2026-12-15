@@ -1656,8 +1656,8 @@ window.PANEL = {
    "baslik": "Okur Görüşleri",
    "ikon": "fa-comments",
    "modul_ad": "Etkileşim",
-   "hazir": true,
-   "acik": true,
+   "hazir": false,
+   "acik": false,
    "roller": [
     "super",
     "gyy",
@@ -1670,8 +1670,8 @@ window.PANEL = {
    "baslik": "Görüş Düzenle",
    "ikon": "fa-comments",
    "modul_ad": "Etkileşim",
-   "hazir": true,
-   "acik": true,
+   "hazir": false,
+   "acik": false,
    "roller": [
     "super",
     "gyy",
